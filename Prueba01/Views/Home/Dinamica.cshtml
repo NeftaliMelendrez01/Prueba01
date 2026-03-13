@@ -1,0 +1,16 @@
+﻿
+@{
+    ViewBag.Title = "Dinamica";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model List<string>
+
+<h2>Lista de Alumnos</h2>
+<ul>
+    @foreach (var alumno in Model)
+    {
+        <li>@alumno</li>
+    }
+</ul>
+

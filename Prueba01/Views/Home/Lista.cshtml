@@ -1,0 +1,90 @@
+﻿<style>
+
+    .fila{
+        margin-bottom: 10px;
+    }
+
+    .campo {
+        display: inline-block;
+        width: 40%;
+        margin-right:5%;
+    }
+
+    .campo input {
+        width:100%;
+        padding:5px;
+    }
+
+    .button {
+        padding: 10px 15px;
+        margin-top:10px;
+    }
+
+</style>
+
+
+@{
+    ViewBag.Title = "Lista";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2> Agregar Alumnos </h2>
+
+<form action="/Home/Agregar" method="post">
+
+    <div class="fila">
+        <div class="campo">
+            <label> Matricula:</label>
+            <input type="text" name="matricula" required />
+        </div>
+
+        <div class="campo">
+            <label> Nombre:</label>
+            <input type="text" name="nombre" required />
+        </div>
+    </div>
+
+    <div class="fila">
+        <div class="campo">
+            <label> Apellido P:</label>
+            <input type="text" name="paterno" required />
+        </div>
+
+        <div class="campo">
+            <label> Apellido M:</label>
+            <input type="text" name="materno" />
+        </div>
+    </div>
+
+    <div class="campo">
+        <label> Carrera:</label>
+        <input type="text" name="carrera" required />
+    </div>
+        <br /> <br />
+
+        <button type="submit">Agregar</button>
+</form>
+
+
+<h2>Lista de alumnos de 6to semestre</h2>
+
+<table border="1" cellpadding="5">
+        <tr>
+            <th>Matricula</th>
+            <th>Nombre</th>
+            <th>Apellido P</th>
+            <th>Apellido M</th>
+            <th>Carrera</th>
+        </tr>
+
+    @foreach (var alumno in ViewBag.Alumno)
+     {
+        <tr>
+            <td>@alumno[0]</td>
+            <td>@alumno[1]</td>
+            <td>@alumno[2]</td>
+            <td>@alumno[3]</td>
+            <td>@alumno[4]</td>
+        </tr>
+     }
+</table>
